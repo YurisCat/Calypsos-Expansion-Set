@@ -47,8 +47,7 @@ internal sealed class WideBodyIdol : HeldIdolEffect
         return !_faulted && !Testing.TestRoomAppearanceView.IsInspecting
             && LocalHeldGuard.Ready(_context, ConfigId) && source != null && source._ready
             && source._cam == camera && source._playerPerlinShake == _context.Holder.playerPerlinShake
-            && manager != null && (manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                || manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH);
+            && HeldCameraOverrides.IsFirstPerson(manager);
     }
 
     internal static void Begin(Camera camera)

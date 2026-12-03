@@ -40,23 +40,20 @@ internal class HeldScreenEffect : HeldIdolEffect
     public override void Tick(HeldIdolContext context)
     {
         _context = context;
-        if (Ready()) _active = this;
+        if (ReadyCamera() != null) _active = this;
         else if (_active == this) _active = null;
     }
 
-    private Camera? Pov()
+    private Camera? ReadyCamera()
     {
+        if (_faulted || Testing.TestRoomAppearanceView.IsInspecting || !LocalHeldGuard.Ready(_context, _configId)) return null;
         var source = SetFovShakeData.Instance;
         var manager = CameraManager.Instance;
         return source != null && source._ready && source._cam != null && source._cam.isActiveAndEnabled
             && source._cam.targetTexture == null && source._playerPerlinShake == _context.Holder.playerPerlinShake
-            && manager != null && (manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                || manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH)
+            && HeldCameraOverrides.IsFirstPerson(manager)
             ? source._cam : null;
     }
-
-    private bool Ready() => !_faulted && !Testing.TestRoomAppearanceView.IsInspecting
-        && LocalHeldGuard.Ready(_context, _configId) && Pov() != null;
 
     internal static void Render(Il2CppSystem.Collections.Generic.List<Camera> cameras)
     {
@@ -64,8 +61,8 @@ internal class HeldScreenEffect : HeldIdolEffect
         if (effect == null) return;
         try
         {
-            if (!effect.Ready() || effect._frame == Time.frameCount || cameras == null) return;
-            var pov = effect.Pov();
+            if (effect._frame == Time.frameCount || cameras == null) return;
+            var pov = effect.ReadyCamera();
             if (pov == null || !cameras.Contains(pov)) return;
             effect._frame = Time.frameCount;
             effect.Draw();

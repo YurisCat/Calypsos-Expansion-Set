@@ -64,7 +64,7 @@ internal sealed class LobbyBoxInspection : IDisposable
         if (Active || manager == null || camera == null || (_returning != null && _returning.Camera != camera)
             || Testing.TestRoomAppearanceView.IsInspecting
             || player.playerCameraController?.isActiveAndEnabled != true
-            || manager.LocalAnimatorState is not (State.PLAYER_POV_STANDUP or State.PLAYER_POV_CROUCH)) return false;
+            || !Visuals.HeldCameraOverrides.IsFirstPerson(manager)) return false;
         try
         {
             if (!_ui.Create(player)) { _ui.Dispose(); return false; }
@@ -102,7 +102,8 @@ internal sealed class LobbyBoxInspection : IDisposable
                 if (!Active) return false;
                 manager.CliInitInspectItemCamera(_slot.transform);
                 if (!Active) return false;
-                if (!manager.CliSetLocalCameraState(State.INSPECT_ITEM, onStateChangeComplete: _cameraSettled)) { Close(false); return false; }
+                if (!manager.CliSetLocalCameraState(State.INSPECT_ITEM, onStateChangeComplete: _cameraSettled, cutCameraBlend: false))
+                { Close(false); return false; }
                 if (!Active) return false;
             }
             finally { _nativeWrite = false; }
@@ -256,7 +257,7 @@ internal sealed class LobbyBoxInspection : IDisposable
                 _returning = new CameraReturn(_virtual, _virtual.Cast<ICinemachineCamera>(), _oldFollow, _oldRotation, _slot, _slot.transform, Time.frameCount);
                 _slot = null;
                 if (_manager != null && _manager == CameraManager.Instance && _manager.LocalAnimatorState == State.INSPECT_ITEM)
-                    Cleanup(() => _manager.CliSetLocalCameraState(_oldState));
+                    Cleanup(() => _manager.CliSetLocalCameraState(_oldState, cutCameraBlend: false));
             }
             if (_frozen && player != null && player == EntityManager.Me && player.CurrentHealthSync > 0
                 && player.PlayerMovement == _movement && player.playerCameraController == _look && player.LocomotionController == _locomotion)

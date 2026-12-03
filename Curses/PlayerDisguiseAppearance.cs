@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using User;
 using _200_Dev.Entities;
+using _200_Dev.Entities.Player.Behaviours.Camera;
 
 namespace CalypsoExpansionSet.Curses;
 
@@ -30,10 +31,17 @@ internal sealed class PlayerDisguiseAppearance : IPlayerAppearance
     private int _hiddenCount;
     internal PlayerEntity Player { get; }
 
+    private static bool ShowsWorldRig(PlayerEntity player)
+    {
+        if (player != EntityManager.Me || LocalWorldRigView.IsVisible(player)) return true;
+        var manager = CameraManager.Instance;
+        return manager != null && manager.IsTopDownViewActive;
+    }
+
     internal static PlayerDisguiseAppearance? Create(DisguiseCurse curse, PlayerEntity player, DisguiseLook look,
         Vector3 stretch, float headScale)
     {
-        if (player == EntityManager.Me && !LocalWorldRigView.IsVisible(player)) return null;
+        if (!ShowsWorldRig(player)) return null;
         var rig = player.WorldRigInstance;
         if (rig == null || player.PlayerWorldRigController?.SkinnedMeshRenderer == null) return null;
         var infos = UserInstancesManager.Instance?.PlayerCharacterInfos;
@@ -118,7 +126,7 @@ internal sealed class PlayerDisguiseAppearance : IPlayerAppearance
         && player.PlayerWorldRigController.SkinnedMeshRenderer == _body
         && player.PlayerCharacter == _character
         && player.NickWorldSpaceUI?.nickText == _nickname
-        && (player != EntityManager.Me || LocalWorldRigView.IsVisible(player))
+        && ShowsWorldRig(player)
         && (_props == null || _props.Matches(player))
         && _curse.TryLook(player, out var look) && look == _look;
 

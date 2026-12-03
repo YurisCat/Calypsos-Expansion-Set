@@ -37,8 +37,7 @@ internal sealed class PingInput : IDisposable
             && player.PlayerInteraction != null && player.PlayerInteraction.CanInteract
             && _plugin.LocalGameplayReady(player) && camera != null && camera.isActiveAndEnabled
             && !Testing.TestRoomAppearanceView.IsInspecting
-            && CameraManager.Instance?.LocalAnimatorState is CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                or CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH;
+            && Visuals.HeldCameraOverrides.IsFirstPerson(CameraManager.Instance);
         if (!ready)
         {
             Reset();

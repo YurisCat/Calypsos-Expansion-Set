@@ -50,9 +50,8 @@ internal sealed class UpsideDownIdol : HeldIdolEffect
         var camera = source?._cam;
         return CanApply() && source != null && source._ready && camera != null
             && camera.isActiveAndEnabled && !camera.orthographic
-            && source._playerPerlinShake == _context.Holder.playerPerlinShake && manager != null
-            && (manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                || manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH)
+            && source._playerPerlinShake == _context.Holder.playerPerlinShake
+            && HeldCameraOverrides.IsFirstPerson(manager)
             ? camera : null;
     }
 

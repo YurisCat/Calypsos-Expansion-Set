@@ -2,6 +2,13 @@
 
 本文件记录 0.2.7 起的开发版本变化。更早版本及详细研究、编译、模拟和游戏验收证据见 [DEVELOPMENT.md](DEVELOPMENT.md)；未完成事项见 [TODO.md](TODO.md)。
 
+## 0.2.93 — 2026-12-03（适配 Invokyr 0.45.1 / Game update compatibility）
+
+- 修复怪相雕像的第三人称预览、F8 外观检查和大厅盒子阅读。
+  Restores the Monster Disguise Idol preview, F8 appearance inspection and lobby box reading.
+- 适配原版新增俯视镜头。进入俯视后由原版接管镜头，开启伪装时本机世界角色也显示交换后的外观。
+  Supports the new vanilla top-down view. Expansion camera effects yield to it, and the local world character shows the swapped appearance during Disguise.
+
 ## 0.2.92 — 2026-11-23（伪装开关与性能优化 / Disguise setting and performance）
 
 - 骰子诅咒和大师规则中的伪装默认关闭。房主可在拓展包设置中开启，激活时可能掉帧。

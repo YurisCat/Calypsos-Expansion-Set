@@ -23,9 +23,11 @@ internal sealed class LocalWorldRigView : IDisposable
 
     internal bool TryShow(PlayerEntity player)
     {
+        var manager = CameraManager.Instance;
         if (_active != null || player == null || player != EntityManager.Me || player.WorldRigInstance == null
             || player._clothChangeItemsOnWorldRig
-            || CameraManager.Instance?.LocalAnimatorState == CameraManager.ECameraAnimatorState.CHARACTER_SWAP)
+            || (manager != null && (manager.IsTopDownViewActive
+                || manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.CHARACTER_SWAP)))
             return false;
         _player = player;
         _rig = player.WorldRigInstance;
@@ -39,7 +41,7 @@ internal sealed class LocalWorldRigView : IDisposable
     private static void Write(PlayerEntity player, bool display)
     {
         _writing = true;
-        try { player.CliDisplayThirdPersonRig(display); }
+        try { player.CliDisplayThirdPersonRig(display, refreshHeldItems: true); }
         finally { _writing = false; }
     }
 

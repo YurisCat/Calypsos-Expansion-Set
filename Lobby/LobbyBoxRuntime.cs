@@ -93,8 +93,7 @@ internal sealed class LobbyBoxRuntime : IDisposable
             && player.PlayerInteraction.isActiveAndEnabled && player.PlayerInteraction.isOwned && player.PlayerInteraction.CanInteract
             && _plugin.LocalGameplayReady(player) && !_plugin.RuntimeFailed
             && !Testing.TestRoomAppearanceView.IsInspecting
-            && CameraManager.Instance?.LocalAnimatorState is CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                or CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH;
+            && Visuals.HeldCameraOverrides.IsFirstPerson(CameraManager.Instance);
     }
 
     private Vector3 InteractionPoint => _model!.Root.transform.TransformPoint(new Vector3(

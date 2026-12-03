@@ -76,7 +76,7 @@ internal sealed class MonsterDisguisePreview : IDisposable
             || player.PlayerMovement?.isOwned != true || player.WorldRigInstance == null
             || player.PlayerWorldRigController?.SkinnedMeshRenderer == null
             || player._clothChangeItemsOnWorldRig || CalypsoExpansionSetPlugin.Instance?.LocalGameplayReady(player) != true
-            || !IsPov(manager)) return;
+            || !HeldCameraOverrides.IsFirstPerson(manager)) return;
         if (!_worldRig.TryShow(player)) return;
         _holder = player; _idol = idol;
         _view = view;
@@ -92,15 +92,11 @@ internal sealed class MonsterDisguisePreview : IDisposable
         _until = float.PositiveInfinity;
     }
 
-    private static bool IsPov(CameraManager manager) =>
-        manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-        || manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH;
-
     private bool ViewReady() => NetworkClient.isConnected && NetworkClient.ready
         && CalypsoExpansionSetPlugin.Instance?.Sync.ClientCompatible == true
         && _holder != null && _holder == EntityManager.Me
         && _holder.isActiveAndEnabled && _holder.CurrentHealthSync > 0 && _holder.PlayerMovement?.isOwned == true
-        && _manager != null && _manager == CameraManager.Instance && IsPov(_manager)
+        && _manager != null && _manager == CameraManager.Instance && HeldCameraOverrides.IsFirstPerson(_manager)
         && LocalWorldRigView.IsVisible(_holder) && _holder.WorldRigInstance == _rig && !_holder._clothChangeItemsOnWorldRig
         && _view != null && _view.isActiveAndEnabled && !_view.orthographic
         && SetFovShakeData.Instance?._cam == _view && SetFovShakeData.Instance?._ready == true

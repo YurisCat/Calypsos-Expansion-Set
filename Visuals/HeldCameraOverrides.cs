@@ -2,6 +2,7 @@ using CalypsoExpansionSet.Idols;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
+using _200_Dev.Entities.Player.Behaviours.Camera;
 
 namespace CalypsoExpansionSet.Visuals;
 
@@ -10,6 +11,12 @@ namespace CalypsoExpansionSet.Visuals;
 internal static class HeldCameraOverrides
 {
     private static bool _restoring;
+
+    // The vanilla top-down camera uses the same animator states as first person.
+    internal static bool IsFirstPerson(CameraManager? manager) => manager != null
+        && manager.LocalAnimatorState is (CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
+            or CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH)
+        && !manager.IsTopDownViewActive;
 
     internal static void BeginRender(Camera camera)
     {

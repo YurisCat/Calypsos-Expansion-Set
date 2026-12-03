@@ -122,9 +122,8 @@ internal sealed class FovIdol : HeldIdolEffect
             if (_active != effect) return;
             if (!(effect._returning ? effect.LocalViewReady() : effect.CanApply()) || !source._ready || camera == null
                 || !camera.isActiveAndEnabled || camera.orthographic || source._playerPerlinShake == null
-                || source._playerPerlinShake != effect._context.Holder.playerPerlinShake || manager == null
-                || (manager.LocalAnimatorState != CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                    && manager.LocalAnimatorState != CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH))
+                || source._playerPerlinShake != effect._context.Holder.playerPerlinShake
+                || !HeldCameraOverrides.IsFirstPerson(manager))
             {
                 effect.Cancel();
                 return;
@@ -195,8 +194,7 @@ internal sealed class FovIdol : HeldIdolEffect
         var manager = CameraManager.Instance;
         if (_active == this && LocalViewReady() && OwnsCamera() && source != null && source._ready
             && source._cam == _camera && source._playerPerlinShake == _context.Holder.playerPerlinShake
-            && manager != null && (manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_STANDUP
-                || manager.LocalAnimatorState == CameraManager.ECameraAnimatorState.PLAYER_POV_CROUCH))
+            && HeldCameraOverrides.IsFirstPerson(manager))
         {
             var amount = _blend.Read(Time.realtimeSinceStartup);
             if (amount > 0f)
