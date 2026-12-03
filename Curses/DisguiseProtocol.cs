@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using System.Text;
+using User;
 
 namespace CalypsoExpansionSet.Curses;
 
@@ -12,6 +13,10 @@ internal static class DisguiseProtocol
     internal const int MaximumLength = HeaderLength + DisguiseRound.MaximumPlayers * (EntryLength + MaximumNickBytes);
     private static readonly UTF8Encoding Utf8 = new(false, true);
     internal sealed record Snapshot(uint Sequence, uint Revision, bool Active, DisguiseEntry[] Entries, bool PlayArrival);
+
+    internal static bool IsCharacterSupported(int character)
+        => character is >= 0 and <= byte.MaxValue
+            && Enum.IsDefined((UserInstancesManager.EPlayerCharacter)character);
 
     internal static string LimitNick(string nick)
     {
@@ -87,7 +92,7 @@ internal static class DisguiseProtocol
             var length = BinaryPrimitives.ReadUInt16LittleEndian(row[11..]);
             // These are vanilla character/color/headgear IDs, not arbitrary asset IDs.
             if (user == 0 || player == 0 || !users.Add(user) || !players.Add(player)
-                || row[8] > 7 || row[9] > 8 || (row[10] & ~6) != 0
+                || !IsCharacterSupported(row[8]) || row[9] > 8 || (row[10] & ~6) != 0
                 || length > MaximumNickBytes || data.Length - offset - EntryLength < length) return false;
             string nick;
             try { nick = Utf8.GetString(row.Slice(EntryLength, length)); }

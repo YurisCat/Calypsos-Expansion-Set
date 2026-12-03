@@ -167,7 +167,7 @@ internal sealed class DisguiseCurse : IDisposable
             if (!_peers.TryGetValue(connection.connectionId, out var peer) || peer.Connection != connection.Pointer)
                 _peers[connection.connectionId] = peer = new Peer(connection.Pointer, ++_session);
             var character = (int)player.PlayerCharacter;
-            if (character is < 0 or > 7) continue;
+            if (!DisguiseProtocol.IsCharacterSupported(character)) continue;
             var rig = player.PlayerWorldRigController;
             // A swap may synchronize the character before the new rig is attached.
             if (rig == null || (int)rig._clothCharacter != character) continue;

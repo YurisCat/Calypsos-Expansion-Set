@@ -2,6 +2,13 @@
 
 本文件记录 0.2.7 起的开发版本变化。更早版本及详细研究、编译、模拟和游戏验收证据见 [DEVELOPMENT.md](DEVELOPMENT.md)；未完成事项见 [TODO.md](TODO.md)。
 
+## 0.2.94 — 2026-12-03（深渊角色与神像 / Abyss characters and idols）
+
+- 伪装诅咒和大师规则支持深渊篇新增的五个可玩角色。
+  Disguise curses and house rules now include all five new Abyss characters.
+- 为四个新原版神像补齐七语言指向名称和顶部箴言。
+  Adds hover names and hints in seven languages for the four new vanilla idols.
+
 ## 0.2.93 — 2026-12-03（适配 Invokyr 0.45.1 / Game update compatibility）
 
 - 修复怪相雕像的第三人称预览、F8 外观检查和大厅盒子阅读。

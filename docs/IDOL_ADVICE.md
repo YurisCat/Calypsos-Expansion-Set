@@ -2,7 +2,7 @@
 
 顶部箴言以短句提示雕像特征。中文优先采用四字双句，尽量押韵、保持节奏对称，已经确认的文案按原文保留。英文采用原创尾韵双句，参考《勇敢者游戏》（1995）棋盘谜语的节奏与诙谐警告语气；不照搬电影台词，不为押韵添加未经确认的玩法。详细机制及参数放在使用说明和设计文档中，箴言不承担完整玩法说明。
 
-简中 MOD 文案来自类型定义的 `ShortDescription`，简中原版文案来自 `UI/OriginalIdolAdvice.cs`；英文名称与箴言集中在 `UI/IdolTextLocalization.cs`，新增五种语言在 `UI/IdolTextTranslations.cs`，按实际配置 ID、key 和原版/MOD 身份匹配。英文用分号分隔两句；所有语言的箴言不含换行且不超过 80 字符。简介仅供开发参考，不作为游戏提示。
+简中 MOD 文案来自类型定义的 `ShortDescription`，简中原版文案来自 `UI/OriginalIdolAdvice.cs`。英文名称与箴言集中在 `UI/IdolTextLocalization.cs`，其余五种语言在 `UI/IdolTextTranslations.cs`，按实际配置 ID、key 和原版/MOD 身份匹配。英文用标点分隔两个押韵短句。所有语言的箴言不含换行且不超过 80 字符。简介仅供开发参考。
 
 名称和箴言跟随本机游戏的 I2 语言设置，支持英语、简体中文、繁体中文、日语、俄语、葡萄牙语和西班牙语；未知／尚无译文的语言回退英文。繁中保留原有短句，日语重视拟声与对称节奏，俄语／葡语／西语采用押韵双句，优先保持玩法含义。运行中切换语言后，最多约半秒更新语言选择，下次指向刷新采用新文案，无需重启或新增 CFG。未初始化时先使用英文；读取异常保留上次语言并重试。真实字体、长句布局和原生交互 UI 刷新仍需游戏验收。地区选择、盒子范围及实现约定见 [本地化说明](LOCALIZATION.md)。
 
@@ -33,6 +33,10 @@
 | 幻觉 | 幻觉雕像 | 亦假亦真，小心别疯 | Hallucination Idol | False monsters mingle with the true; ask friends to check what stalks your view. |
 | 美杜莎／凝视 | 凝视雕像 | 瞅你咋地，看我干啥 | Gazing Idol | A staring friend will freeze in place; warn them to turn from its cold face. |
 | 连锁／绳索 | 绳索雕像 | 两两相绑，有福同享 | Rope Idol | A rope unites your fates as one; agree your path before you run. |
+| 吸引 | 钟情雕像 | 眼随友转，脚下别乱 | Cupid Idol | A nearby friend will steal your gaze. Mind where you step inside the maze. |
+| 沙漏归位 | 沙漏雕像 | 沙尽归位，趁早带回 | Hourglass Idol | While held, the sands of time run low. When none remain, back home I go. |
+| 水下 | 水下雕像 | 满眼波澜，隔水交谈 | Submerged Idol | The water ripples through your view. Your voice sounds like it's diving too. |
+| 俯视 | 俯视雕像 | 镜头升空，脚下迷宫 | Top-Down Idol | Your view climbs high above your head. Below you lies the path you tread. |
 | 终局雕像 | 保留原名 | 拿了快跑，回家才好 | 保留原版本地化名称 | Take up the last and head for home; no time remains for you to roam. |
 | 缺失拼图 | 保留原名 | 还没玩到，莫名其妙 | 保留原版本地化名称 | A missing piece, a puzzling plight; heed the quest to set things right. |
 

@@ -28,6 +28,10 @@ internal static class OriginalIdolAdvice
         [3611313213204598715UL] = new("original_hallucination", "幻觉雕像", "亦假亦真，小心别疯", false),
         [14189525892065481450UL] = new("original_meduza", "凝视雕像", "瞅你咋地，看我干啥", false),
         [10036870583278101750UL] = new("original_linked", "绳索雕像", "两两相绑，有福同享", false),
+        [3391771117499203640UL] = new("original_attraction", "钟情雕像", "眼随友转，脚下别乱", false),
+        [4075293069624554735UL] = new("original_fading", "沙漏雕像", "沙尽归位，趁早带回", false),
+        [9048542172562411215UL] = new("original_submerged", "水下雕像", "满眼波澜，隔水交谈", false),
+        [12618633846180207415UL] = new("original_topdown", "俯视雕像", "镜头升空，脚下迷宫", false),
         [887832889495486297UL] = new("original_final", "", "拿了快跑，回家才好", false),
         [17513984537194232416UL] = new("original_missing_piece", "", "还没玩到，莫名其妙", false)
     };
