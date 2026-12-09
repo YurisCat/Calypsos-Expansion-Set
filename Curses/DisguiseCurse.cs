@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using CalypsoExpansionSet.Visuals;
 using CalypsoExpansionSet.Testing;
@@ -271,14 +272,21 @@ internal sealed class DisguiseCurse : IDisposable
         _noticePending = false;
         try
         {
-            var duration = BoardGameManager.Instance?.CurseManager?.messageDuration ?? 4f;
-            if (!float.IsFinite(duration) || duration <= 0) duration = 4f;
-            ui.CliEnqueueMessage(HouseRule.GetDescription(), duration);
+            QueueAcquisitionNotice(ui);
         }
         catch (Exception error)
         {
             _plugin.Log.LogWarning($"Disguise acquisition message could not be queued: {error}");
         }
+    }
+
+    // Resolve the game call from inside the caller's try block if its signature changes again.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void QueueAcquisitionNotice(UIManager ui)
+    {
+        var duration = BoardGameManager.Instance?.CurseManager?.messageDuration ?? 4f;
+        if (!float.IsFinite(duration) || duration <= 0) duration = 4f;
+        ui.CliEnqueueMessage(HouseRule.GetDescription(), duration, formatMessage: null);
     }
 
     internal bool TryLook(PlayerEntity player, out DisguiseLook look)

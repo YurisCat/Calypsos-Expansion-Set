@@ -2,6 +2,11 @@
 
 本文件记录 0.2.7 起的开发版本变化。更早版本及详细研究、编译、模拟和游戏验收证据见 [DEVELOPMENT.md](DEVELOPMENT.md)；未完成事项见 [TODO.md](TODO.md)。
 
+## 0.2.95 — 2026-12-10（游戏更新兼容 / Game update compatibility）
+
+- 修复 Invokyr 更新后因伪装获得提示接口变更而导致拓展包在启动时停用的问题。
+  Fixes the expansion disabling itself on startup after Invokyr changed the Disguise notification API.
+
 ## 0.2.94 — 2026-12-03（深渊角色与神像 / Abyss characters and idols）
 
 - 伪装诅咒和大师规则支持深渊篇新增的五个可玩角色。
